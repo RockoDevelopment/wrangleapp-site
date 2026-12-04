@@ -344,33 +344,39 @@ footer nav a:hover{text-decoration:underline}
   </div>
 </section>
 
+<style>
+/* Organizer copy styles live here so the document head stays unchanged. */
+.org-copy{margin-top:48px;display:grid;gap:28px}
+.org-copy .lead{font:800 clamp(26px,6vw,34px)/1.15 Outfit,sans-serif;letter-spacing:-.02em}
+.org-copy .org-prose{display:grid;gap:16px;max-width:54ch}
+.org-copy .org-prose p{color:var(--soft);font-size:18px;line-height:1.45}
+.org-copy .org-offer{margin:0}
+.org-copy .android{margin-top:8px}
+@media (min-width:1000px){
+  .org-copy{grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+}
+</style>
 <section class="org" id="organizers">
   <div class="wrap">
     <h2>For the one who organizes.</h2>
-    <div class="grid">
-      <article class="tile">
-        <h3>See who's in before you lock it in</h3>
-        <p>The Roundup shows who's in, who said Maybe and who hasn't answered yet.</p>
-      </article>
-      <article class="tile">
-        <h3>Reuse your Crew</h3>
-        <p>Save a Crew once. Pick it when you start your next plan, so you never retype the names.</p>
-      </article>
-      <article class="tile">
-        <h3>Say it once</h3>
-        <p>Type the plan in plain words. Scout reads it back before you send the invites.</p>
-      </article>
-      <article class="tile coral" id="offer">
+    <!-- ===== ORGANIZER COPY SLOT (Boardy, fact-checked Dec 4) ===== -->
+    <div id="organizer-copy-slot" class="org-copy">
+      <div class="org-prose">
+        <p class="lead">Planning the same night every week?</p>
+        <p>Run a club, a run crew, a rec league or a standing Friday thing? Wrangle handles the part you dread: finding out who's actually coming.</p>
+        <p>Tell Scout the plan once. It picks places that fit, you choose.<br>
+        Invite your crew. Everyone answers I'm in, Maybe or Can't, in one place.<br>
+        They don't need the app. One link, they answer from it.</p>
+        <p>Save a Crew once and pick it again for the next plan, so nobody retypes names. Free has 2 Crews, Wrangle+ has unlimited.</p>
+        <p>There's no set limit on how many people one plan can hold.</p>
+        <p class="android">Works on Android from Google Play. 18+.</p>
+      </div>
+      <article class="tile coral org-offer" id="offer">
         <h3>90 days of Wrangle+ free</h3>
-        <p>Plan one real outing in Wrangle with a Crew you create, then email us and we'll send your code. While codes last.</p>
+        <p>Plan one real outing and invite people from a Crew you created, then email us and we'll send you a 90-day Wrangle+ code. While codes last.</p>
         <a class="play" href="mailto:contact@rockodevelopment.com?subject=90%20days%20of%20Wrangle%2B" rel="noopener">Email us</a>
       </article>
     </div>
-    <!-- ===== ORGANIZER COPY SLOT (Boardy) =====
-         Boardy is drafting this section in organizers' own words.
-         Paste his approved text or tiles inside the div below, then run the claims and SEO checks before it goes live.
-         The four tiles above are the placeholder version and can stay or be replaced. -->
-    <div id="organizer-copy-slot"></div>
     <!-- ===== END ORGANIZER COPY SLOT ===== -->
   </div>
 </section>

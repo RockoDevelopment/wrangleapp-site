@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EC">
+<title>Wrangle Privacy Policy</title>
+<meta name="description" content="What Wrangle collects, why, where it is stored, and what we never do with it.">
+<link rel="canonical" href="https://wrangleapp.tech/privacy/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-r-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-r.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Wrangle — shared shell for the public pages at rockodevelopment.com/wrangle/.
+ *
+ * These are WRANGLE-branded pages, not Rocko Development ones: the tokens below
+ * are copied from the app's own src/theme/tokens.ts so the policy page, the
+ * terms page and the app look like one product. Keep them in step with that
+ * file — if the app's palette moves, move these.
+ *
+ * Light (cream) is the default, with the app's dark palette under the viewer's
+ * dark setting.
+ */
+:root {
+  --bg:          #F7F4EC;
+  --surface:     #FFFFFF;
+  --surface-2:   #EDE8DC;
+  --ink:         #171535;
+  --muted:       #6A6684;
+  --line:        rgba(23,21,53,0.11);
+  --primary:     #2D2A8C;   /* indigo */
+  --primary-soft:#E6E5F8;
+  --accent:      #FF5A36;   /* coral */
+  --accent-soft: #FFE7E0;
+  --shadow:      rgba(23,21,53,0.09);
+  --max:         720px;
+
+  --font-display: 'Poppins', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121024; --surface: #1B1934; --surface-2: #252247;
+    --ink: #F2F0FA; --muted: #A5A1C0; --line: rgba(255,255,255,0.13);
+    --primary: #8E8AFF; --primary-soft: #232150;
+    --accent: #FF6E4E; --accent-soft: #3A1E17;
+    --shadow: rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121024; --surface: #1B1934; --surface-2: #252247;
+  --ink: #F2F0FA; --muted: #A5A1C0; --line: rgba(255,255,255,0.13);
+  --primary: #8E8AFF; --primary-soft: #232150;
+  --accent: #FF6E4E; --accent-soft: #3A1E17;
+  --shadow: rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- header: the app's mark and wordmark ---------- */
+header.site {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10;
+}
+header.site .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding-block: 14px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 19px;
+  color: var(--ink); text-decoration: none; letter-spacing: -0.02em;
+}
+.brand svg { display: block; flex: none; }
+nav.site { display: flex; gap: 18px; flex-wrap: wrap; }
+nav.site a {
+  color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600;
+}
+nav.site a[aria-current="page"] { color: var(--primary); }
+nav.site a:hover, nav.site a:focus-visible { color: var(--primary); }
+
+/* ---------- document ---------- */
+main { padding-block: 40px 60px; }
+.eyebrow {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(30px, 6vw, 44px); line-height: 1.08;
+  letter-spacing: -0.03em; margin: 0; text-wrap: balance;
+}
+.effective {
+  color: var(--muted); font-size: 14.5px; margin: 14px 0 0;
+  padding-bottom: 24px; border-bottom: 1px solid var(--line);
+}
+h2 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 22px; letter-spacing: -0.015em;
+  margin: 40px 0 12px; scroll-margin-top: 86px;
+}
+p, li { color: var(--ink); }
+p { margin: 0 0 16px; }
+ul { padding-left: 22px; margin: 0 0 16px; }
+li { margin-bottom: 8px; }
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.87em; background: var(--surface-2);
+  padding: 2px 6px; border-radius: 5px; color: var(--primary);
+}
+a { color: var(--primary); text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+
+/* A pulled-out promise — the same card shape the app uses. */
+.callout {
+  background: var(--surface); border-left: 3px solid var(--accent);
+  border-radius: 0 16px 16px 0; padding: 18px 20px; margin: 0 0 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* ---------- footer ---------- */
+footer.site {
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-block: 34px 28px; margin-top: 44px;
+}
+.fgrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; }
+@media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; gap: 24px; } }
+.fgrid h3 {
+  font-family: var(--font-display); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 12px;
+}
+.fgrid ul { list-style: none; padding: 0; margin: 0; }
+.fgrid li { margin-bottom: 8px; }
+.fgrid a { color: var(--muted); text-decoration: none; font-size: 14.5px; }
+.fgrid a:hover { color: var(--primary); }
+.tagline { color: var(--muted); font-size: 14.5px; margin: 12px 0 0; max-width: 36ch; }
+.legal {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="26" rx="6" fill="#2D2A8C"/><ellipse cx="13" cy="12.6" rx="8.2" ry="6.3" fill="none" stroke="#FF5A36" stroke-width="2.5"/><path d="M9.1 12.7 11.7 15.3 17.3 9.5" fill="none" stroke="#FDF8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Wrangle</a>
+    <nav class="site">
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="https://rockodevelopment.com/wrangle/terms/">Terms</a>
+      <a href="mailto:contact@rockodevelopment.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="eyebrow">Wrangle</p>
+  <h1>Privacy Policy</h1>
+  <p class="effective">Effective December 16, 2026 · Rocko Development LLC ·
+  This policy reflects the current production version of Wrangle.</p>
+
+  <p>This policy covers the Wrangle app on Android (Google Play) and on iPhone (iOS, Apple App Store).</p>
+
+  <h2>The short version</h2>
+  <div class="callout">
+    <p><strong>Wrangle uses an account so your crews and plans follow you.</strong>
+    We collect what's needed to plan hangouts with your friends, we store it on
+    Supabase servers in the United States, and we never sell it or use it for
+    ads.</p>
+  </div>
+
+  <h2>Wrangle is for adults</h2>
+  <p><strong>You must be 18 or older.</strong> When you first open the app you
+  confirm your age, and we store only the date and time of that confirmation
+  (<code>over18ConfirmedAt</code>), in your profile on our servers.
+  <strong>We do not ask for,
+  or store, your date of birth.</strong> The app has no under-18 mode.</p>
+  <p>We do not knowingly collect data from anyone under 18. If we learn that we
+  have, we delete it. A parent or guardian who believes a minor has used
+  Wrangle can write to
+  <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>your email, used for 6-digit code sign-in. On iPhone you can also use
+    Sign in with Apple, which gives us the email address linked to your Apple
+    account (or the private relay address Apple creates if you choose to hide
+    your email) and your name if you choose to share it;</li>
+    <li>your phone number;</li>
+    <li>your name and an optional photo;</li>
+    <li>your location from your phone's GPS, which is required to sign up and
+    is used to find nearby venues and plan meetups (we never save your exact
+    location). Wrangle uses your GPS only while the app is open;</li>
+    <li>planning preferences — budget, food needs, how you get around;</li>
+    <li>the crews, plans and replies you create, and other content you add, such
+    as notes and feed comments;</li>
+    <li>the friends you add by name, phone or email, including a contact you
+    pick from your phone, whose name, phone and email are stored on our
+    servers;</li>
+    <li>a push notification token;</li>
+    <li>your purchase history, if you subscribe to Wrangle+;</li>
+    <li>daily counts of AI requests;</li>
+    <li>if you reply to a QR code event, the first name, last name and email
+    you type on the invite, and your answer.</li>
+  </ul>
+
+  <h2>Contacts</h2>
+  <p>When you add a friend from your phone's contacts, you pick one person and
+  only that person's name, phone and email are sent to us. Wrangle does not
+  read, upload or scan the rest of your address book, and we never see the
+  contacts you did not pick.</p>
+  <p>You can also add a friend by typing a name, phone or email, without using
+  your contacts at all. Adding someone by name alone works too.</p>
+
+  <h2>Apple Calendar (iPhone)</h2>
+  <p>On iPhone, you can add a locked plan to Apple Calendar. Wrangle opens
+  Apple's own calendar sheet with the plan filled in, only when you tap to add
+  it, and the event is saved only if you tap Add. Wrangle does not read your
+  calendar.</p>
+
+  <h2>Location</h2>
+  <p>Wrangle asks for your phone's location when you sign up, and signing up
+  needs it. Your location comes from your device GPS and is used to find nearby
+  venues and plan meetups. We round it to a point accurate to about one
+  kilometre before it leaves the app to find nearby places, and your phone's
+  coordinates are also sent to OpenStreetMap to look up the names of nearby
+  areas for the plan "Where?" picker. We never save your exact location. You
+  can turn location off later in your phone's settings.</p>
+
+  <h2>Where your data is stored</h2>
+  <p>On Supabase servers in the United States, sent over encrypted
+  connections.</p>
+
+  <h2>Who else sees your data</h2>
+  <p>We do not sell your data. These are the companies that handle part of it
+  so Wrangle can work, and what each one gets:</p>
+  <ul>
+    <li><strong>Supabase</strong> — hosts the database and the servers your
+    account, crews and plans are stored on.</li>
+    <li><strong>Google</strong> — distributes the Android app through Google
+    Play, and gives us the standard developer reporting for any app on the
+    store: aggregate install counts, and crash reports if your device is set to
+    share them. Wrangle+ subscriptions on Android are billed through Google
+    Play.</li>
+    <li><strong>Apple</strong> — distributes the iPhone app through the App
+    Store and handles Sign in with Apple. On iPhone, push notifications go
+    through the Apple Push Notification service. Wrangle+ subscriptions on
+    iPhone are billed through your Apple ID and can be managed or cancelled in
+    iOS Settings.</li>
+    <li><strong>RevenueCat</strong> — tells Wrangle whether your Wrangle+
+    subscription is active. It receives your Wrangle user ID and your
+    subscription purchase status.</li>
+    <li><strong>Expo</strong> — delivers push notifications to your phone. This
+    uses your push token and the text of the notification.</li>
+    <li><strong>Wiro</strong> — our AI provider, which receives the text of
+    your request.</li>
+    <li><strong>OpenStreetMap</strong> — receives your phone's coordinates to
+    look up the names of nearby areas, so Wrangle can suggest places near
+    you.</li>
+    <li><strong>Namecheap</strong> — hosts our website and the invite pages
+    your friends open.</li>
+  </ul>
+
+  <h2>Invite pages on the web</h2>
+  <p>When you invite someone who does not have Wrangle, they get a link to a
+  page on our website. That page shows them the plan and takes their answer,
+  and the answer is stored with the plan. They do not need an account and we do
+  not create one for them.</p>
+  <p>An organiser can also make a QR code event that anyone can scan. To reply,
+  a guest types a first name, last name and email, which are required. They are
+  stored with that event and used to add the guest to it, and to connect the
+  reply to the guest's Wrangle account if they sign up, or are already signed
+  up, with that same email. The organiser and people in the event see the
+  guest's name and answer. We do not show the email to other guests, send
+  marketing to it, or share it. It is deleted when the organiser deletes the
+  event, or sooner if the guest emails us to remove it.</p>
+
+  <h2>IP addresses</h2>
+  <p>Our servers record IP addresses in their access logs when the app or an
+  invite page connects, the way any web server does. We use them to keep the
+  service running and to deal with abuse, not to track where you go. QR code
+  invite pages also keep the IP address for a short time to limit how often
+  replies can be sent.</p>
+
+  <h2>Private to the agent</h2>
+  <div class="callout">
+    <p>Your budget, food needs, and transport needs are used to choose a time
+    and place, and are <strong>not shown to other people in the plan</strong>.
+    They see the result ("works for everyone's budget"), never who said what.
+    The reason someone cannot attend, or drops out, is likewise never shared
+    with the group.</p>
+    <p>This is a product promise, not just a policy line. It holds now, and it
+    will keep holding. If we ever change it we will tell you before it takes
+    effect.</p>
+  </div>
+
+  <h2>AI</h2>
+  <p>The text of your request goes to our AI provider, Wiro, to work out what
+  you asked for. If you typed your friends' names — "tacos with Sam and Jo" —
+  those names are part of that text and go with it. The decisions — who can
+  attend, which time wins — are made by our own code, not the model.</p>
+
+  <h2>What Wrangle does not do</h2>
+  <p>Wrangle uses the microphone so you can dictate a plan, and so a host can record a short voice message on a code invite. Dictation is processed on your device when it can be and is not stored. A voice message is saved with the event, played for the people who are invited, and deleted with the event. Wrangle does not use your camera. We do not track you across other companies' apps or websites, and Wrangle
+  shows no ads. We do not sell your data, and we do not share it for
+  advertising.</p>
+
+  <h2>Deleting your account</h2>
+  <p>You can delete your account in the app under Profile, then Delete account,
+  or by emailing us at
+  <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a>.
+  Your data is kept while your account exists.</p>
+  <p>Two things outlive the account itself. Your daily AI request counts are
+  cleared within 30 days. Your profile photo stays in photo storage, and we will
+  remove it if you email us at
+  <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a>.</p>
+
+  <h2>What deleting your account does not remove, and why</h2>
+  <p>Plans that <em>other people</em> organised and invited you to are not
+  deleted, because they belong to that organiser. Your name is removed from
+  them, and your replies and your preferences go with it.</p>
+  <p>A safety report about your account is kept. We will not let an account
+  erase a report made against it — that is the one exception, and it is
+  deliberate.</p>
+  <p>We may also keep records the law requires us to keep. Backups roll off on
+  their own schedule, within 30 days.</p>
+  <p>If you replied to a QR code event, the name and email you typed there stay
+  with that event until the organiser deletes it or you email us to remove
+  them.</p>
+
+  <h2>Getting a copy of your data</h2>
+  <p>Email
+  <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a>
+  and ask for a copy of what we hold about you. We will confirm it is you and
+  send it within 30 days. You can also ask us to correct anything that is
+  wrong.</p>
+
+  <h2>Changes</h2>
+  <p>If we make a significant change we will update this page, change the
+  effective date, and tell you in the app before it takes effect.</p>
+
+  <h2>Contact</h2>
+  <p>Rocko Development LLC —
+  <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a></p>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="26" rx="6" fill="#2D2A8C"/><ellipse cx="13" cy="12.6" rx="8.2" ry="6.3" fill="none" stroke="#FF5A36" stroke-width="2.5"/><path d="M9.1 12.7 11.7 15.3 17.3 9.5" fill="none" stroke="#FDF8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Wrangle</a>
+        <p class="tagline">You say it once. Scout handles the rest.</p>
+      </div>
+      <div>
+        <h3>Wrangle</h3>
+        <ul>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="https://rockodevelopment.com/wrangle/terms/">Terms of Use</a></li>
+          <li><a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Wrangle is made by Rocko Development LLC · © 2026</span>
+      <a href="https://rockodevelopment.com">rockodevelopment.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
